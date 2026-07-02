@@ -1,0 +1,281 @@
+/* ====== Tokens ====== */
+:root{
+  /* Brand */
+  --brand: #2563eb;
+  --brand-700: #1d4ed8;
+  --brand-900: #1e3a8a;
+
+  /* Accents */
+  --accent-yellow: #ffd54f;
+  --accent-yellow-600: #fbc02d;
+
+  /* Text */
+  --txt-900:#0f172a;
+  --txt-700:#1e293b;
+  --txt-600:#334155;
+  --txt-500:#475569;
+  --muted:#64748b;
+
+  /* Surface */
+  --bg-0:#ffffff;
+  --bg-50:#f6f7f8;
+  --bg-100:#f0f1f3;
+  --bg-200:#ececec;
+
+  /* Lines/Shadow */
+  --line:#e5e7eb;
+  --line-soft: rgba(0,0,0,.08);
+  --shadow-sm: 0 4px 12px rgba(0,0,0,.08);
+  --shadow-md: 0 8px 20px rgba(0,0,0,.10);
+  --shadow-lg: 0 12px 28px rgba(0,0,0,.12);
+
+  /* Radius & Motion */
+  --r-lg:16px;
+  --r-md:12px;
+  --r-sm:10px;
+  --motion-fast: .15s;
+  --motion: .2s;
+}
+
+/* ====== 背景（偏灰 + 轻纹理） ====== */
+.ep-app-bg{
+  position:relative;
+  min-height:100dvh;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, var(--bg-100) 0, var(--bg-200) 40%, #e7e7e7 100%),
+    var(--bg-200);
+}
+.ep-app-bg::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23000000' fill-opacity='.02'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3Ccircle cx='81' cy='81' r='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ====== Container ====== */
+.ep-container{
+  width:100%;
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 1rem;
+}
+
+/* ====== Navbar（玻璃感、不抢镜） ====== */
+.ep-navbar{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255,255,255,.55);
+  border-bottom:1px solid var(--line-soft);
+}
+.ep-nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  height:64px;
+}
+.ep-brand{
+  font-weight:700; font-size:1.2rem; color:var(--brand-900);
+  text-decoration:none; display:flex; align-items:center;
+}
+.ep-brand-dot{
+  display:inline-block; width:10px; height:10px; border-radius:50%;
+  background:var(--brand); margin-right:6px;
+}
+.ep-nav-links{ display:flex; gap:1rem; }
+.ep-link{
+  text-decoration:none; color:var(--txt-700); font-weight:600;
+  opacity:.9; transition:opacity var(--motion-fast);
+}
+.ep-link:hover{ opacity:1; }
+.ep-link.ep-cta{
+  padding:6px 14px; border-radius:8px; background:var(--brand); color:#fff;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ====== Hero ====== */
+.ep-hero{ padding:3rem 1rem; display:flex; justify-content:center; align-items:center; }
+.ep-hero-content{ text-align:center; }
+.ep-hero-badge{
+  display:inline-block; padding:4px 10px; background:#dbeafe; color:var(--brand-900);
+  border-radius:12px; font-size:.8rem; font-weight:700; margin-bottom:1rem;
+}
+.text-brand{ color:var(--brand); }
+.ep-hero-sub{
+  color:var(--txt-500); max-width:650px; margin:0 auto 1.5rem;
+}
+
+/* ====== Buttons（主 / 轮廓 / 幽灵一致化） ====== */
+.ep-hero-actions{ margin-top:1.5rem; }
+.ep-btn{
+  display:inline-block; margin:0 .5rem; padding:10px 20px;
+  border-radius:10px; font-weight:700; text-decoration:none;
+  background:var(--brand); color:#fff;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--motion), transform var(--motion-fast), box-shadow var(--motion);
+}
+.ep-btn:hover{ background:var(--brand-700); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.ep-btn:active{ transform: translateY(0); }
+.ep-btn:focus{ outline: none; box-shadow: 0 0 0 4px rgba(37,99,235,.20), var(--shadow-md); }
+
+.ep-btn.outline{
+  background:transparent; border:2px solid var(--brand); color:var(--brand);
+}
+.ep-btn.outline:hover{ background:var(--brand); color:#fff; }
+
+.ep-btn.ghost{
+  background:transparent; color:var(--brand-900);
+  border:1px dashed var(--brand);
+}
+
+/* 次级按钮（如 participant 的“Feedback”） */
+.ep-btn-secondary{
+  background:#111827; color:#fff;
+}
+.ep-btn-secondary:hover{ background:#0b1220; }
+
+/* 警示/危险按钮（organiser 的 Delete） */
+.ep-btn-warn{ background:#f59e0b; color:#111; }
+.ep-btn-danger{ background:#ef4444; color:#fff; }
+.ep-btn-outline{ background:transparent; border:2px solid currentColor; }
+
+/* ====== Grid / Cards ====== */
+.ep-grid-3{
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:1.5rem;
+}
+
+/* 亮黄色边框卡片（满足“卡片框框亮黄”） */
+.ep-card{
+  background:var(--bg-0);
+  border-radius:var(--r-lg);
+  padding:1.5rem;
+  box-shadow: var(--shadow-sm);
+  border:2px solid var(--accent-yellow);
+  transition: transform var(--motion-fast), box-shadow var(--motion);
+}
+.ep-card:hover{ transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.ep-feature-card .ep-card-title{
+  margin-bottom:.5rem; font-size:1.2rem; color:var(--brand-900);
+}
+
+/* ====== Footer ====== */
+.ep-footer{
+  text-align:center; padding:1rem; color:var(--muted);
+  border-top:1px solid var(--line-soft); margin-top:2rem; font-size:.9rem;
+}
+
+/* ====== Auth 通用（登录/注册页可用） ====== */
+.ep-auth{
+  min-height: calc(100dvh - 64px - 64px);
+  display:flex; align-items:center; justify-content:center; padding:2rem 1rem;
+}
+.ep-auth-card{ width:100%; max-width:480px; }
+.ep-auth-title{ margin:0 0 1rem; text-align:center; font-size:1.6rem; color:var(--brand-900); }
+.ep-auth-meta{ margin-top:.75rem; text-align:center; }
+
+/* 表单 */
+.ep-form-row{ margin-bottom:1rem; }
+.ep-form-row label{ display:block; font-weight:700; margin-bottom:.4rem; color:var(--txt-600); }
+.ep-input{
+  width:100%; padding:10px 12px; font-size:1rem;
+  border:1px solid var(--line); border-radius: var(--r-sm); background:#fff; outline:none;
+  transition: box-shadow var(--motion), border-color var(--motion);
+}
+.ep-input:focus{ border-color:var(--brand); box-shadow: 0 0 0 4px rgba(37,99,235,.15); }
+.ep-form-actions{ margin-top:.5rem; }
+.w-100{ width:100%; }
+
+/* Alerts */
+.ep-alert{
+  border-radius: var(--r-sm);
+  padding:10px 12px; margin-bottom:12px; font-size:.95rem;
+}
+.ep-alert-danger{ background:#fee2e2; color:#7f1d1d; border:1px solid #fecaca; }
+.ep-alert-success{ background:#dcfce7; color:#14532d; border:1px solid #bbf7d0; }
+
+/* ====== 可复用：元信息/分割线/列表/二维码/图片 ====== */
+.ep-divider{ height:1px; background:var(--line); margin:1rem 0; }
+.ep-list{ padding-left:1.1rem; color:var(--txt-600); }
+.ep-note{ color:var(--muted); }
+.ep-qr{ height:72px; border-radius:8px; border:1px solid var(--line); }
+.ep-logo{
+  width:96px; height:96px; object-fit:cover;
+  border-radius:12px; border:1px solid #eee; background:#fff;
+}
+.ep-card-title{ font-size:1.25rem; font-weight:800; color:var(--txt-900); margin:0; }
+.ep-card-sub{ color:var(--muted); font-size:.95rem; }
+
+/* ====== 可访问性：减少动态 ====== */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; animation:none !important; }
+}
+/* ==== EPMS Overrides (force gray bg + yellow card border + glass nav) ==== */
+:root{
+  --ep-brand: #2563eb;
+  --ep-brand-700: #1d4ed8;
+  --ep-brand-900: #1e3a8a;
+  --ep-accent-yellow: #ffcc33; /* 边框更显眼 */
+  --ep-bg-100: #f0f1f3;
+  --ep-bg-200: #ececec;
+}
+
+/* 背景：偏灰 + 轻纹理（替换默认蓝白） */
+.ep-app-bg{
+  background:
+    radial-gradient(1200px 600px at 10% -10%, var(--ep-bg-100) 0, var(--ep-bg-200) 40%, #e7e7e7 100%),
+    var(--ep-bg-200) !important;
+}
+
+/* 玻璃感导航：更透明、更不抢镜 */
+.ep-navbar{
+  background: rgba(255,255,255,.55) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+.ep-brand{ color: var(--ep-brand-900) !important; }
+.ep-link{ color:#1e293b !important; }
+
+/* 亮黄色边框卡片（包含 Hero 卡片与功能卡片） */
+.ep-card{
+  border: 2px solid var(--ep-accent-yellow) !important;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.10);
+  background: #fff;
+}
+
+/* Hero 标题更稳重（避免太蓝） */
+.ep-hero .mb-2{
+  color: #111827; /* 接近黑色，易读 */
+}
+.text-brand{ color: var(--ep-brand) !important; }
+
+/* 按钮：主/轮廓一致化（维持你现在蓝色，但更有层次） */
+.ep-btn{
+  background: var(--ep-brand) !important;
+  color:#fff !important;
+  border: 0 !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.ep-btn:hover{
+  background: var(--ep-brand-700) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+.ep-btn.outline{
+  background: transparent !important;
+  border: 2px solid var(--ep-brand) !important;
+  color: var(--ep-brand) !important;
+}
+.ep-btn.outline:hover{
+  background: var(--ep-brand) !important;
+  color:#fff !important;
+}
+
+/* 功能卡片标题颜色 */
+.ep-card-title{ color: var(--ep-brand-900) !important; }
+
+/* 轻微的动效控制（尊重用户减少动效设置） */
+@media (prefers-reduced-motion: reduce){
+  .ep-btn{ transition:none !important; }
+  .ep-card{ transition:none !important; }
+}

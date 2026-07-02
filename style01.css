@@ -1,0 +1,196 @@
+/* ===================== Login Page - Full CSS ===================== */
+/* 只对 <body class="page-login"> 生效，避免影响其他页面 */
+
+:root{
+  --pink-300: #ffb6c1;
+  --pink-200: #ffd1dc;
+  --txt-main: #f7f7f7;
+  --txt-dim : #dfe2e6;
+  --card-bg : rgba(0,0,0,.45);
+  --nav-height: 64px;
+}
+
+/* 基本设置 */
+.page-login, .page-login * { box-sizing: border-box; }
+.page-login html, .page-login body { height: 100%; }
+.page-login body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  color: var(--txt-main);
+  background: #0f0f12;
+  line-height: 1.45;
+}
+
+/* 容器 */
+.page-login .ep-container{
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ========== 透明导航（不抢镜） ========== */
+.page-login .ep-navbar{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,.25);     /* 透明 */
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.page-login .ep-nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+}
+.page-login .ep-brand{
+  color: #ffeaa7; font-weight: 800; letter-spacing:.3px; text-decoration: none;
+  display:flex; align-items:center; gap:8px;
+}
+.page-login .ep-brand-dot{
+  width:10px; height:10px; border-radius:50%; background: var(--pink-200);
+}
+.page-login .ep-nav-links{ display:flex; gap:14px; }
+.page-login .ep-link{
+  color: #ffffff; opacity:.9; text-decoration:none; font-weight:600;
+}
+.page-login .ep-link:hover{ opacity:1; }
+
+/* ========== 背景 ========== */
+.page-login .ep-app-bg{
+  min-height: calc(100dvh - var(--nav-height));
+  display: grid;
+  grid-template-rows: 1fr auto;  /* main / footer */
+  position: relative;
+  overflow: hidden;
+}
+.page-login .ep-app-bg::after{
+  /* 背景图 + 暗化 + 轻模糊（不要黑色巨大半圆了） */
+  content:"";
+  position: fixed; inset:0; z-index:-2;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url("images/utar-bg.jpg") center/cover no-repeat;
+  filter: blur(2px);
+  transform: scale(1.02);
+}
+.page-login .ep-app-bg::before{
+  /* 粉色柔光，营造氛围 */
+  content:"";
+  position: fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(650px 340px at 50% 55%, rgba(255,192,203,.18), transparent 70%),
+    radial-gradient(900px 420px at 50% 65%, rgba(255,182,193,.12), transparent 75%);
+}
+
+/* ========== 主体：绝对居中 ========== */
+.page-login .ep-auth{
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 4vw, 48px);
+}
+
+/* 登录卡片：粉色发光边框 + 半透明 */
+.page-login .ep-auth-card{
+  width: min(520px, 92vw);
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow:
+    0 0 0 2px rgba(255,182,193,.50) inset,
+    0 10px 36px rgba(0,0,0,.60),
+    0 0 22px 6px rgba(255,182,193,.35);
+  text-align: center;
+}
+
+/* 小头像：点缀、比例小 */
+.page-login .ep-auth-avatar{
+  width: 84px; height: 84px; border-radius: 50%;
+  margin: 0 auto 14px;
+  display: grid; place-items: center;
+  background: #ffe97f;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+.page-login .ep-auth-avatar svg{
+  width:60%; height:60%; fill:#2c2c2c; opacity:.9;
+}
+
+/* 标题 */
+.page-login .ep-auth-title{
+  margin: 0 0 14px;
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 800;
+  letter-spacing:.3px;
+  color: #ffeaa7;
+}
+
+/* 表单（整体在卡片中居中；标签靠左更易读） */
+.page-login .ep-form{ margin-top: 4px; }
+.page-login .ep-form-row{ margin-bottom: 14px; text-align: left; }
+.page-login .ep-form-row label{
+  display:block; margin: 0 0 6px; font-weight: 700; color: var(--txt-dim);
+}
+.page-login .ep-input{
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.page-login .ep-input::placeholder{ color:#9aa0a6; }
+
+/* 按钮 */
+.page-login .ep-btn{
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(180deg, var(--pink-200) 0%, #ff9bb2 100%);
+  color: #2b2b2b;
+  font-weight: 800;
+  letter-spacing:.3px;
+  transition: transform .08s ease, filter .2s ease;
+}
+.page-login .ep-btn:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+/* 提示信息 */
+.page-login .ep-alert{
+  margin: 8px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: left;
+}
+.page-login .ep-alert-danger{
+  background: rgba(255,77,77,.16);
+  color: #ffcdcd;
+  box-shadow: inset 0 0 0 2px rgba(255,77,77,.25);
+}
+
+/* 元信息（注册链接） */
+.page-login .ep-auth-meta{
+  margin-top: 12px;
+  color: #f0f0f0;
+}
+.page-login .ep-auth-meta a{
+  color: var(--pink-200);
+  font-weight: 800;
+  text-decoration: none;
+}
+.page-login .ep-auth-meta a:hover{ text-decoration: underline; }
+
+/* 页脚 */
+.page-login .ep-footer{
+  text-align: center;
+  padding: 16px;
+  color: #e5e7eb;
+  opacity: .9;
+  font-size: .95rem;
+}
